@@ -1838,3 +1838,32 @@ body:has(dialog[open]) {
 .event-announcement-row .event-location-first p:first-child { font-weight: 700; }
 .event-detail-list { padding-left: 18px; margin: 8px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
 .event-detail-list li + li { margin-top: 5px; }
+
+.social-strip, .menu-social {
+  display: flex;
+  align-items: center;
+}
+.social-strip {
+  justify-content: flex-end;
+  padding-inline: max(4%, calc((100% - 1360px) / 2));
+  background: var(--soft);
+}
+.social-strip a, .site-header .menu-social a {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+}
+.social-strip a:hover, .menu-social a:hover { background: var(--line); }
+.menu-social { display: none; }
+@media (max-width: 700px) {
+  .social-strip { display: none; }
+  .menu-social {
+    display: flex;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+  }
+  .site-header .menu-social a { width: 44px; height: 44px; }
+}
