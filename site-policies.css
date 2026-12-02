@@ -112,3 +112,29 @@ html.menu-locked,html.menu-locked body {overflow:hidden;overscroll-behavior:none
   .site-header .nav-toggle { order: 2; margin-left:0; }
   .site-header .venue-brands { min-width:0; flex-shrink:1; }
 }
+.header-actions { display: contents; }
+@media(max-width:700px), (max-height:500px) and (max-width:950px) and (pointer:coarse) { .site-header .header-actions > .order-link { display:none; } }
+
+/* Equal outside columns keep the primary navigation centered in the viewport. */
+@media (min-width: 701px) and (min-height: 501px), (min-width: 951px), (min-width: 701px) and (pointer: fine) {
+  body[data-page="venue"] .site-header .nav-toggle { display:none; }
+  body[data-page="venue"] .site-header #main-navigation {
+    display:flex; position:static; flex-direction:row; max-height:none; padding:0; overflow:visible;
+  }
+  body[data-page="venue"] .site-header #main-navigation .mobile-order-link { display:none; }
+  body[data-page="venue"] .site-header .header-social img { filter:invert(1); }
+  header.site-header:not(.supplemental-header) {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+    column-gap: 12px;
+    align-items: center;
+  }
+  .site-header > :is(.brand,.venue-brands) { grid-column: 1; grid-row: 1; justify-self: start; }
+  .site-header #main-navigation { grid-column: 2; grid-row: 1; justify-content: center; align-items: center; }
+  .site-header .header-actions { grid-column: 3; grid-row: 1; display: flex; align-items: center; justify-self: end; gap: 8px; }
+}
+@media (min-width:701px) and (max-width:1099px) and (min-height:501px), (min-width:701px) and (max-width:1099px) and (pointer:fine) {
+  header.site-header:not(.supplemental-header) { grid-template-columns: 1fr auto; row-gap: 0; padding-block: 4px; }
+  .site-header .header-actions { grid-column: 2; }
+  .site-header #main-navigation { grid-row: 2; grid-column: 1 / -1; justify-self: center; }
+}
