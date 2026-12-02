@@ -1,46 +1,137 @@
 (() => {
-  const key = "fnt-cookie-notice";
-  const version = "2026-10-11";
-  let acknowledged = false;
-  try {
-    acknowledged = localStorage.getItem(key) === version;
-  } catch {
-    // The notice still works when browser storage is unavailable.
+  const mobile = matchMedia("(max-width:700px), (max-height:500px) and (max-width:950px) and (pointer:coarse)");
+  const header = document.querySelector(".site-header");
+  const toggle = header.querySelector(".nav-toggle");
+  const menu = document.createElement("dialog");
+  menu.className = "square-menu";
+  menu.id = "mobile-navigation";
+  menu.setAttribute("aria-label", "Main navigation");
+  menu.innerHTML = '<div class="square-top"><button class="square-close" type="button" aria-label="Close navigation"></button></div><div class="square-scroll"><nav class="square-links" aria-label="Main navigation"></nav><div class="square-social" role="group" aria-label="Social profiles"></div></div>';
+  document.body.append(menu);
+  toggle.setAttribute("aria-controls", menu.id);
+  toggle.setAttribute("aria-haspopup", "dialog");
+  const close = menu.querySelector("button");
+  const logo = header.querySelector(".brand, .venue-brands");
+  const menuLogo = logo.cloneNode(true);
+  menuLogo.classList.add("square-identity");
+  menu.querySelector(".square-top").prepend(menuLogo);
+  function copyLinks(source, target) {
+    target.replaceChildren(...Array.from(source, a => {
+      const copy = a.cloneNode(true);
+      copy.removeAttribute("class");
+      copy.removeAttribute("data-nav");
+      return copy;
+    }));
   }
-  const notice = document.createElement("section");
-  notice.className = "cookie-notice";
-  notice.setAttribute("role", "region");
-  notice.setAttribute("aria-label", "Cookies and privacy");
-  notice.hidden = acknowledged;
-  notice.innerHTML = `
-    <h2>Cookies &amp; your privacy</h2>
-    <p>We use essential browser storage to remember your menu picks and this notice. No analytics or advertising cookies are enabled.</p>
-    <div class="cookie-notice-actions">
-      <a href="privacy.html#cookies">Privacy &amp; cookies</a>
-      <button type="button" data-cookie-dismiss>Got it</button>
-    </div>`;
-  document.body.append(notice);
-  let returnFocus;
-  const dismiss = notice.querySelector("[data-cookie-dismiss]");
-  dismiss.addEventListener("click", () => {
-    try {
-      localStorage.setItem(key, version);
-    } catch {}
-    notice.hidden = true;
-    if (returnFocus?.isConnected) returnFocus.focus();
-    else document.querySelector("[data-cookie-settings]")?.focus({ preventScroll: true });
-    returnFocus = null;
+  let position;
+  function align() {
+    const box = toggle.getBoundingClientRect();
+    const mark = logo.getBoundingClientRect();
+    close.style.left = box.left + box.width / 2 + "px";
+    close.style.top = box.top + box.height / 2 + "px";
+    Object.assign(menuLogo.style, {left:mark.left+"px", top:mark.top+"px", width:mark.width+"px", height:mark.height+"px"});
+    menu.style.setProperty("--bar-bottom", header.getBoundingClientRect().bottom+"px");
+  }
+  function dismiss() {
+    if (!menu.open) return;
+    menu.close();
+    document.documentElement.classList.remove("menu-locked");
+    window.scrollTo({left:position.x,top:position.y,behavior:"instant"});
+    toggle.setAttribute("aria-expanded","false");
+    toggle.focus({preventScroll:true});
+  }
+  toggle.addEventListener("click", event => {
+    if (!mobile.matches) return;
+    position = {x:scrollX, y:scrollY};
+    align();
+    copyLinks(header.querySelectorAll("#main-navigation > a"), menu.querySelector("nav"));
+    copyLinks(header.querySelectorAll(".menu-social a"), menu.querySelector(".square-social"));
+    menu.dataset.input = event.detail === 0 ? "keyboard" : "pointer";
+    document.documentElement.classList.add("menu-locked");
+    toggle.setAttribute("aria-expanded","true");
+    menu.showModal();
+    close.focus({preventScroll:true});
   });
-  document.querySelectorAll("[data-cookie-settings]").forEach((button) => {
-    button.addEventListener("click", () => {
-      returnFocus = button;
-      notice.hidden = false;
-      dismiss.focus({ preventScroll: true });
-    });
-  });
-  window.addEventListener("storage", (event) => {
-    if (event.key === key || event.key === null) {
-      notice.hidden = event.key === key && event.newValue === version;
+  close.addEventListener("click", dismiss);
+  menu.addEventListener("cancel", event => { event.preventDefault(); dismiss(); });
+  menu.addEventListener("pointerdown", () => {menu.dataset.input="pointer"});
+  menu.addEventListener("keydown", event => {
+    menu.dataset.input="keyboard";
+    if (event.key !== "Tab") return;
+    const controls = menu.querySelectorAll("button,a[href]");
+    const first=controls[0], last=controls[controls.length-1];
+    if ((event.shiftKey && document.activeElement === first) || (!event.shiftKey && document.activeElement === last)) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
     }
   });
+  menu.addEventListener("click", event => {
+    const link = event.target.closest("a");
+    if (!link) return;
+    dismiss();
+    const url = new URL(link.href);
+    if (url.origin === location.origin && url.pathname === location.pathname && url.search === location.search && url.hash) {
+      const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+      if (target) {
+        event.preventDefault();
+        if(location.hash !== url.hash) history.pushState(null,"",url.hash);
+        target.scrollIntoView({behavior:"instant",block:"start"});
+      }
+    }
+  });
+  mobile.addEventListener("change", dismiss);
+  window.addEventListener("resize", () => {if(menu.open) align()});
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty("--mobile-header-height",header.offsetHeight+"px");
+  }).observe(header);
+
+  const small = matchMedia("(max-width:640px)");
+  function sizeFooter() {
+    for (const group of document.querySelectorAll(".public-footer details")) group.open = !small.matches;
+  }
+  sizeFooter();
+  small.addEventListener("change",sizeFooter);
+
+  const key = "fnt-optional-consent-v1";
+  const notice = document.createElement("section");
+  notice.className = "cookie-notice";
+  notice.setAttribute("aria-label","Cookie preferences");
+  notice.innerHTML = '<div><p>We save your menu picks on this device. This site currently uses no optional analytics or advertising cookies.</p><a href="privacy.html#cookies">Cookie settings</a></div><div class="cookie-notice-actions"><button type="button" data-choice="accepted">Accept optional</button><button type="button" data-choice="rejected">Reject optional</button></div>';
+  document.body.append(notice);
+  const choices = notice.querySelectorAll("button");
+  let saved;
+  try { saved = localStorage.getItem(key); } catch {}
+  const valid = value => ["accepted","rejected"].includes(value);
+  notice.hidden = valid(saved);
+  let opener;
+  function settings(event) {
+    event.preventDefault();
+    opener = event.currentTarget;
+    notice.hidden=false;
+    for(const button of choices) button.setAttribute("aria-pressed",String(saved===button.dataset.choice));
+    (notice.querySelector('[aria-pressed="true"]') || choices[0]).focus({preventScroll:true});
+  }
+  for(const link of document.querySelectorAll("[data-cookie-settings]")) link.addEventListener("click",settings);
+  notice.querySelector("a").addEventListener("click", event => {
+    settings(event);
+    let detail = notice.querySelector(".preference-detail");
+    if (!detail) {
+      detail=document.createElement("p");
+      detail.className="preference-detail";
+      notice.firstElementChild.append(detail);
+    }
+    detail.textContent = valid(saved) ? "Your saved choice is "+saved+". Choose either option to update it." : "Your choice applies across Fish N Tingz pages. You can change it anytime in the footer.";
+  });
+  for (const button of choices) button.addEventListener("click", () => {
+    saved=button.dataset.choice;
+    try { localStorage.setItem(key,saved); } catch {}
+    notice.hidden=true;
+    notice.querySelector(".preference-detail")?.remove();
+    if (opener && !notice.contains(opener)) opener.focus({preventScroll:true});
+    opener=null;
+  });
+  window.addEventListener("storage",event => {
+    if(event.key===key || event.key===null){saved=event.newValue;notice.hidden=valid(saved);}
+  });
+  new ResizeObserver(() => document.body.style.setProperty("--notice-space",(notice.offsetHeight+32)+"px")).observe(notice);
 })();
