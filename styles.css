@@ -115,9 +115,9 @@ textarea:focus-visible {
   outline: 3px solid var(--red);
   outline-offset: 4px;
 }
-a:hover {
-  text-decoration: underline;
-  text-underline-offset: 5px;
+@media (hover: hover) {
+  a:hover { text-decoration: underline; }
+  :where(a:hover) { text-underline-offset: 5px; }
 }
 .wrap,
 .section {
@@ -181,7 +181,7 @@ a:hover {
   display: inline-block;
   font-size: 14px;
   font-weight: 700;
-  text-decoration: underline;
+  text-decoration: none;
   text-underline-offset: 6px;
 }
 .text-link:hover,
@@ -226,7 +226,7 @@ button.text-link {
   text-decoration: none;
 }
 .site-header nav a[aria-current] {
-  border-bottom: 2px solid var(--green);
+  border-bottom: 2px solid transparent;
 }
 .nav-toggle,
 .site-header nav .mobile-order-link {
@@ -295,7 +295,7 @@ button.text-link {
 .hero-menu-link {
   font-size: 15px;
   font-weight: 700;
-  text-decoration: underline;
+  text-decoration: none;
   text-underline-offset: 5px;
 }
 .hero-reservation {
@@ -303,7 +303,7 @@ button.text-link {
   font-size: 14px;
 }
 .hero-reservation a {
-  text-decoration: underline;
+  text-decoration: none;
   text-underline-offset: 4px;
   font-weight: 700;
 }
@@ -349,7 +349,7 @@ button.text-link {
 }
 .house-special a {
   margin-left: auto;
-  text-decoration: underline;
+  text-decoration: none;
   text-underline-offset: 5px;
   font-weight: 700;
 }
@@ -1578,7 +1578,7 @@ body:has(dialog[open]) {
 .deposit-notice-actions button:disabled { opacity: .5; cursor: not-allowed; }
 .payment-dialog-heading { display: flex; align-items: flex-start; gap: 12px; justify-content: space-between; }
 .payment-dialog-heading h2 { flex: 1; min-width: 0; margin-bottom: 8px; }
-.payment-dialog-heading button { flex-shrink: 0; min-height: 44px; margin-top: -8px; padding: 8px 0 8px 8px; background: none; border: 0; color: var(--ink); font-size: 13px; text-decoration: underline; }
+.payment-dialog-heading button { flex-shrink: 0; min-height: 44px; margin-top: -8px; padding: 8px 0 8px 8px; background: none; border: 0; color: var(--ink); font-size: 13px; text-decoration: none; }
 .deposit-payment-dialog .payment-calculation { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
 .deposit-payment-dialog #payment-dialog-warning { font-size: 14px; margin-bottom: 18px; }
 .deposit-payment-dialog .payment-dialog-field { display: block; margin: 0 0 7px; font-size: 13px; font-weight: 700; }
@@ -1589,7 +1589,7 @@ body:has(dialog[open]) {
 .deposit-payment-dialog #payment-dialog-cashapp { display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; min-height: 46px; padding: 12px; margin: 0; border-radius: 6px; font-size: 15px; line-height: 1.4; text-align: center; white-space: normal; }
 .deposit-payment-dialog .payment-recipient { margin: 8px 0 16px; font-size: 12px; text-align: center; }
 .deposit-payment-dialog details { margin: 0 0 14px; }
-.deposit-payment-dialog summary { min-height: 44px; display: flex; align-items: center; font-size: 13px; cursor: pointer; text-decoration: underline; }
+.deposit-payment-dialog summary { min-height: 44px; display: flex; align-items: center; font-size: 13px; cursor: pointer; text-decoration: none; }
 .deposit-payment-dialog details[open] summary { margin-bottom: 8px; }
 .deposit-payment-dialog .payment-copy-feedback { margin: 14px 0; padding: 10px 12px; background: #eef5e9; border-radius: 6px; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
 .deposit-payment-dialog .payment-copy-feedback:empty { display: none; }
@@ -1646,7 +1646,7 @@ body:has(dialog[open]) {
 .booking-review-group { border: 1px solid var(--line); border-radius: 10px; margin-bottom: 18px; overflow: hidden; }
 .booking-review-heading { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; background: var(--soft); }
 .booking-review-heading h4 { margin: 0; font-size: 14px; }
-.booking-edit { border: 0; background: transparent; color: #176b0b; font-weight: 700; padding: 6px; text-decoration: underline; text-underline-offset: 4px; }
+.booking-edit { border: 0; background: transparent; color: #176b0b; font-weight: 700; padding: 6px; text-decoration: none; text-underline-offset: 4px; }
 .booking-review-group dl { margin: 0; padding: 4px 18px; }
 .booking-review-group dl > div { display: grid; grid-template-columns: 1fr 1.2fr; gap: 16px; padding: 12px 0; font-size: 13px; border-bottom: 1px solid #e8ebe3; }
 .booking-review-group dl > div:last-child { border: 0; }
@@ -1654,7 +1654,7 @@ body:has(dialog[open]) {
 .booking-review-group dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; white-space: pre-wrap; }
 .booking-notice { background: #f4f7f1; border-left: 3px solid #176b0b; padding: 16px; font-size: 13px; line-height: 1.6; }
 .booking-privacy { font-size: 12px; color: var(--muted); }
-.booking-privacy a { text-decoration: underline; }
+.booking-privacy a { text-decoration: none; }
 .booking-status:empty { display: none; }
 @media (max-width: 600px) {
   .booking-section { padding-block: 32px; }
@@ -1695,7 +1695,7 @@ body:has(dialog[open]) {
 .calendar-day[data-state="reserved"], .time-slot[data-state="reserved"] { background: #fff0ed; color: #8b2521; border-color: #d9aaa5; }
 .calendar-day[data-state="held"], .time-slot[data-state="held"] { background: #fff5dc; color: #624600; border-color: #d2bb80; }
 .calendar-day[data-state="closed"], .calendar-day[data-state="past"], .calendar-day[data-state="loading"], .time-slot[data-state="unavailable"] { background: #f0f1ef; color: #62695e; }
-.calendar-day[aria-current="date"] strong { text-decoration: underline; text-underline-offset: 3px; }
+.calendar-day[aria-current="date"] strong { text-decoration: none; text-underline-offset: 3px; }
 .calendar-day[aria-pressed="true"], .time-slot[aria-pressed="true"] { background: #176b0b; color: white; border-color: #176b0b; box-shadow: 0 0 0 2px #176b0b; }
 .calendar-day:disabled { cursor: default; opacity: .6; }
 .calendar-day:focus-visible, .time-slot:focus-visible, .calendar-header button:focus-visible { outline: 3px solid #182016; outline-offset: 2px; }
@@ -1721,7 +1721,7 @@ body:has(dialog[open]) {
 .catering-page .catering-menu { border-top: 0; padding-top: 44px; }
 .catering-page h1 { font-size: clamp(48px, 6vw, 80px); }
 .catering-page h1 span { color: #237b11; }
-.inline-link { text-decoration: underline; text-underline-offset: 3px; }
+.inline-link { text-decoration: none; text-underline-offset: 3px; }
 .catering-heading h2 { margin: 8px 0 16px; }
 .catering-minimum { font-weight: 700; }
 .catering-prices { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin: 32px 0; }
@@ -1866,4 +1866,18 @@ body:has(dialog[open]) {
     border-top: 1px solid var(--line);
   }
   .site-header .menu-social a { width: 44px; height: 44px; }
+}
+
+@media (hover: hover) {
+  .text-link:hover, .gather-link:hover { text-decoration-line: underline; }
+  .hero-menu-link:hover { text-decoration-line: underline; }
+  .hero-reservation a:hover { text-decoration-line: underline; }
+  .house-special a:hover { text-decoration-line: underline; }
+  .payment-dialog-heading button:hover { text-decoration-line: underline; }
+  .deposit-payment-dialog summary:hover { text-decoration-line: underline; }
+  .booking-edit:hover { text-decoration-line: underline; }
+  .booking-privacy a:hover { text-decoration-line: underline; }
+  .calendar-day[aria-current="date"]:hover strong { text-decoration-line: underline; }
+  .inline-link:hover { text-decoration-line: underline; }
+  .site-header nav a[aria-current]:hover { border-bottom-color: var(--green); }
 }
