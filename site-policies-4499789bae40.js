@@ -18,7 +18,7 @@
   function copyLinks(source, target) {
     target.replaceChildren(...Array.from(source, a => {
       const copy = a.cloneNode(true);
-      copy.removeAttribute("class");
+      copy.className = a.classList.contains("mobile-order-link") ? "menu-primary" : "";
       copy.removeAttribute("data-nav");
       return copy;
     }));
@@ -45,7 +45,7 @@
     position = {x:scrollX, y:scrollY};
     align();
     copyLinks(header.querySelectorAll("#main-navigation > a"), menu.querySelector("nav"));
-    copyLinks(header.querySelectorAll(".menu-social a"), menu.querySelector(".square-social"));
+    copyLinks(header.querySelectorAll(".header-social a"), menu.querySelector(".square-social"));
     menu.dataset.input = event.detail === 0 ? "keyboard" : "pointer";
     document.documentElement.classList.add("menu-locked");
     toggle.setAttribute("aria-expanded","true");
