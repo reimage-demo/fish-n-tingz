@@ -53,7 +53,7 @@ body:has(.cookie-notice:not([hidden]))::after{content:"";display:block;height:va
 @media(max-width:700px){.cookie-notice{display:block;padding:14px}.cookie-notice-actions{margin-top:8px}}
 @media(max-width:700px), (max-height:500px) and (max-width:950px) and (pointer:coarse){
  html {scroll-padding-top:var(--mobile-header-height,80px)}
- .social-strip {display:flex;position:static;justify-content:flex-end}.social-strip a{height:44px;width:44px}
+ .social-strip {display:flex;position:static;justify-content:center;background:#f5efdf}.social-strip a{height:44px;width:44px}
  header.site-header {position:sticky;top:0;z-index:80;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;width:100%;min-height:72px;gap:12px;background:white;color:#182016;padding:calc(4px + env(safe-area-inset-top)) max(4%,env(safe-area-inset-right)) 4px max(4%,env(safe-area-inset-left))}
  .site-header .brand img {display:block;width:82px;height:62px;object-fit:contain}
  .site-header .nav-toggle {display:grid;place-items:center;width:44px;height:44px;margin-left:auto;color:#182016;background:transparent;border:0;padding:0}
