@@ -42,12 +42,12 @@ body:has(main .links) main { margin:20px auto;padding:0 16px }
  .public-footer details a {min-height:44px}
  .public-branding {justify-items:center;border:0;margin:0;gap:4px}
 }
-.cookie-notice {box-sizing:border-box;position:fixed;z-index:1000;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));width:min(1100px,calc(100% - 2 * max(12px,env(safe-area-inset-left),env(safe-area-inset-right))));max-height:calc(100dvh - 28px - env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain;display:flex;align-items:center;justify-content:space-between;gap:20px;border:0;border-radius:12px;background:#16456a;color:white;padding:14px 20px;font:15px/1.5 Arial,Helvetica,sans-serif;text-align:left}
+.cookie-notice {--consent-green:var(--deep-green,#176b0b);box-sizing:border-box;position:fixed;z-index:1000;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));width:min(1100px,calc(100% - 2 * max(12px,env(safe-area-inset-left),env(safe-area-inset-right))));max-height:calc(100dvh - 28px - env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain;display:flex;align-items:center;justify-content:space-between;gap:20px;border:0;border-radius:12px;background:var(--consent-green);color:white;padding:14px 20px;font:15px/1.5 Arial,Helvetica,sans-serif;text-align:left}
 .cookie-notice[hidden]{display:none}
 .cookie-notice p{color:white;margin:0;font:inherit}
 .cookie-notice a{color:white;font-weight:600;text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px}
 .cookie-notice-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.cookie-notice button{min-height:44px;padding:8px 14px;color:#123954;background:white;border:1px solid white;border-radius:22px;font:600 14px/1.3 Arial,sans-serif;cursor:pointer}
+.cookie-notice button{min-height:44px;padding:8px 14px;color:var(--consent-green);background:white;border:1px solid white;border-radius:22px;font:600 14px/1.3 Arial,sans-serif;cursor:pointer}
 .cookie-notice :focus-visible{outline:3px solid white;outline-offset:3px}
 body:has(.cookie-notice:not([hidden]))::after{content:"";display:block;height:var(--notice-space,150px)}
 @media(max-width:700px){.cookie-notice{display:block;padding:14px}.cookie-notice-actions{margin-top:8px}}
@@ -80,6 +80,6 @@ dialog.square-menu[open] {display:flex;flex-direction:column}
 .square-social {display:flex;justify-content:center;gap:8px}
 .square-social img {width:20px;height:20px}
 html.menu-locked,html.menu-locked body {overflow:hidden;overscroll-behavior:none}
-.cookie-notice [aria-pressed=true]{box-shadow:inset 0 0 0 3px #507288}
+.cookie-notice [aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--consent-green)}
 
 .square-top .venue-brands {display:flex}
