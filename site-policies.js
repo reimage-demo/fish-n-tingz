@@ -3,6 +3,24 @@
   const header = document.querySelector(".site-header");
   const toggle = header.querySelector(".nav-toggle");
   const menu = document.createElement("dialog");
+  // Row-top coordinates in CSS pixels, measured from the visible viewport.
+  const rowPositions = [[667, 60], [750, 99], [812, 140], [844, 163], [932, 230]];
+  function alignFirstMenuRow() {
+    if (!menu.open) return;
+    const area = menu.querySelector('.square-scroll');
+    const height = menu.getBoundingClientRect().height;
+    let top = rowPositions[0][1];
+    for (let i = 1; i < rowPositions.length; i++) {
+      const [low, start] = rowPositions[i - 1];
+      const [high, end] = rowPositions[i];
+      const fraction = Math.max(0, Math.min(1, (height - low) / (high - low)));
+      top += fraction * (end - start);
+    }
+    const space = Math.max(0, top - area.getBoundingClientRect().top);
+    area.style.setProperty('--menu-leading-space', space + 'px');
+  }
+  const rowObserver = new ResizeObserver(alignFirstMenuRow);
+  rowObserver.observe(menu);
   menu.className = "square-menu";
   menu.id = "mobile-navigation";
   menu.setAttribute("aria-label", "Main navigation");
@@ -51,6 +69,9 @@
     document.documentElement.classList.add("menu-locked");
     toggle.setAttribute("aria-expanded","true");
     menu.showModal();
+    alignFirstMenuRow();
+    rowObserver.observe(menu.querySelector('.square-scroll'), {box: 'border-box'});
+    menu.querySelector('.square-scroll').scrollTop = 0;
     close.focus({preventScroll:true});
   });
   close.addEventListener("click", dismiss);
