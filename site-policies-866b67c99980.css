@@ -84,13 +84,15 @@ html.menu-locked,html.menu-locked body {overflow:hidden;overscroll-behavior:none
 
 .square-top .venue-brands {display:flex}
 
-/* Desktop navigation hover follows RentMeCT's text-color treatment. */
+/* Match the flat pointer-hover state of RentMeCT's desktop social links. */
 @media (min-width: 701px) and (hover: hover) and (pointer: fine) {
-  :is(header.site-header nav > a:not(.button,.order-link)):hover:not(:focus-visible) {
-    color: var(--red, #c91520) !important;
+  :is(.site-header .header-social a):hover:not(:focus-visible) {
+    color: inherit !important;
     background: transparent !important;
     text-decoration: none !important;
     border-color: transparent !important;
     box-shadow: none !important;
+    transform: none !important;
+    opacity: 1 !important;
   }
 }

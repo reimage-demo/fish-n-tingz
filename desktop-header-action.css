@@ -13,3 +13,17 @@ body > header.desktop-action-bar {position:fixed;inset:0 0 auto;display:flex!imp
 .tour-header:has(.desktop-customer-actions) {column-gap:8px}
 .tour-header .desktop-customer-actions {margin-left:auto}
 .tour-header .desktop-customer-actions + .book {margin-left:0}
+
+
+/* Match the flat pointer-hover state of RentMeCT's desktop social links. */
+@media (min-width: 701px) and (hover: hover) and (pointer: fine) {
+  :is(header .desktop-customer-actions > a:not(.desktop-primary-action)):hover:not(:focus-visible) {
+    color: inherit !important;
+    background: transparent !important;
+    text-decoration: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
