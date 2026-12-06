@@ -203,7 +203,7 @@ html.menu-locked,html.menu-locked body {overflow:hidden;overscroll-behavior:none
   box-sizing: border-box;
   flex: none;
   width: min(84vw, 100%);
-  margin: clamp(12px, calc(10dvh - 38px), 44px) auto 0;
+  margin: 0 auto max(12px, env(safe-area-inset-bottom));
   border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
   padding: 4px 0 0;
   color: inherit;
@@ -239,3 +239,6 @@ html.menu-locked,html.menu-locked body {overflow:hidden;overscroll-behavior:none
   outline: 2px solid #17557b;
   outline-offset: 2px;
 }
+
+#mobile-navigation[open] .square-scroll { min-height: 0; padding-bottom: clamp(12px, calc(10dvh - 38px), 44px); }
+#mobile-navigation[open] .square-scroll::after { content: none; }
