@@ -7,6 +7,7 @@
   menu.id = "mobile-navigation";
   menu.setAttribute("aria-label", "Main navigation");
   menu.innerHTML = '<div class="square-top"><button class="square-close" type="button" aria-label="Close navigation"></button></div><div class="square-scroll"><nav class="square-links" aria-label="Main navigation"></nav><div class="square-social" role="group" aria-label="Social profiles"></div></div>';
+  menu.querySelector(".square-scroll").insertAdjacentHTML('beforeend', '<p class="menu-credit"><span>POWERED BY</span> <a href="https://reimagebs.com" target="_blank" rel="noopener noreferrer">REIMAGE</a></p>');
   document.body.append(menu);
   toggle.setAttribute("aria-controls", menu.id);
   toggle.setAttribute("aria-haspopup", "dialog");

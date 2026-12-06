@@ -198,3 +198,44 @@ html.menu-locked,html.menu-locked body {overflow:hidden;overscroll-behavior:none
   .policy-copy a:hover { text-decoration-line: underline; }
   .cookie-notice a:hover { text-decoration-line: underline; }
 }
+
+#mobile-navigation[open] .menu-credit {
+  box-sizing: border-box;
+  flex: none;
+  width: min(84vw, 100%);
+  margin: clamp(12px, calc(10dvh - 38px), 44px) auto 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  padding: 4px 0 0;
+  color: inherit;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 20px;
+  text-align: center;
+  white-space: nowrap;
+}
+#mobile-navigation[open] .menu-credit span { color: #596052; }
+#mobile-navigation[open] .menu-credit a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  vertical-align: baseline;
+}
+@media (hover: hover) {
+  #mobile-navigation[open] .menu-credit a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .2em;
+  }
+}
+#mobile-navigation[open] .menu-credit a:focus-visible {
+  outline: 2px solid #17557b;
+  outline-offset: 2px;
+}
