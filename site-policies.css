@@ -250,7 +250,7 @@ html.menu-locked,html.menu-locked body {overflow:hidden;overscroll-behavior:none
   display: block;
   flex: 0 0 var(--menu-leading-space, 0px);
 }
-.site-header .header-social img { width: 15.2px; height: 15.2px; }
+.site-header .header-social img { width: 19px; height: 19px; }
 #mobile-navigation[open] .square-social img { width: 25.6px; height: 25.6px; }
 #mobile-navigation[open] .square-close, #mobile-navigation[open] .square-close:is(:hover, :active, :focus, :focus-visible) {
   appearance: none;
