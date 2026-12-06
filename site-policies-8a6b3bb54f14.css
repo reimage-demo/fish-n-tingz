@@ -72,3 +72,14 @@ body:not([data-page]) .footer-legal button { font-size: 11px; min-height: 28px; 
   .cookie-notice h2 { font-size: 17px; }
   .policy-page { padding-block: 28px 44px; }
 }
+
+/* Desktop navigation hover follows RentMeCT's text-color treatment. */
+@media (min-width: 961px) and (hover: hover) and (pointer: fine) {
+  :is(header.site-header nav > a:not(.button,.order-link)):hover:not(:focus-visible) {
+    color: var(--red, #c91520) !important;
+    background: transparent !important;
+    text-decoration: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+}
