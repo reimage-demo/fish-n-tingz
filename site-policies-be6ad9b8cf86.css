@@ -195,3 +195,14 @@ html.menu-locked,html.menu-locked body {overflow:hidden;overscroll-behavior:none
   text-decoration-thickness: 2px;
   text-underline-offset: .2em;
 }
+
+/* Desktop navigation hover follows RentMeCT's text-color treatment. */
+@media (min-width: 961px) and (hover: hover) and (pointer: fine) {
+  :is(header.site-header nav > a:not(.button,.order-link)):hover:not(:focus-visible) {
+    color: var(--red, #c91520) !important;
+    background: transparent !important;
+    text-decoration: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+}
