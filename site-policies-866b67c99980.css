@@ -83,3 +83,14 @@ html.menu-locked,html.menu-locked body {overflow:hidden;overscroll-behavior:none
 .cookie-notice [aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--consent-green)}
 
 .square-top .venue-brands {display:flex}
+
+/* Desktop navigation hover follows RentMeCT's text-color treatment. */
+@media (min-width: 961px) and (hover: hover) and (pointer: fine) {
+  :is(header.site-header nav > a:not(.button,.order-link)):hover:not(:focus-visible) {
+    color: var(--red, #c91520) !important;
+    background: transparent !important;
+    text-decoration: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+}
